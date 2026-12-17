@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강북초 두들하우스 — 선생님</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+:root{--ink:#111;--bg:#f4f2ee;--red:#e4002b;--green:#16a34a;--yellow:#fff3c4;--paper:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Jua",system-ui,sans-serif}
+button,input{font:inherit;color:var(--ink)}
+button{border:2.5px solid var(--ink);background:#fff;border-radius:12px;min-height:42px;padding:0 14px;cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.97)}
+button.dark{background:var(--ink);color:#fff}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.on{background:var(--ink);color:#fff}
+input{border:2.5px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:18px;background:#fff}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+.hidden{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+h1{margin:0;font-size:30px;font-weight:400}
+h2{margin:0 0 10px;font-size:23px;font-weight:400}
+.muted{opacity:.62;font-size:14px}
+
+/* 로그인 */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .card{padding:26px;display:grid;gap:14px;width:min(520px,100%)}
+.bans{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bans button{min-height:62px;font-size:22px}
+
+/* 머리 */
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+header .ban{background:var(--ink);color:#fff;border-radius:10px;padding:2px 12px;font-size:22px}
+header .sp{flex:1}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font-size:17px;min-height:46px}
+
+/* 켜기·끄기 */
+.big{padding:22px;display:grid;gap:16px}
+.status{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.status .ico{font-size:64px;line-height:1}
+.status .txt b{display:block;font-size:30px;font-weight:400}
+.status .btns{margin-left:auto;display:flex;gap:10px}
+.status .btns button{min-height:68px;font-size:24px;padding:0 26px;box-shadow:3px 3px 0 var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.opt{border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;background:var(--paper)}
+.opt .t{flex:1}
+.opt .t b{font-weight:400;font-size:18px;display:block}
+.sw{width:74px;height:40px;border-radius:999px;border:2.5px solid var(--ink);background:#ddd;position:relative;padding:0;min-height:0;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:29px;height:29px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .15s}
+.sw.on{background:var(--green)}
+.sw.on::after{left:36px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:14px;background:#fff}
+.chip.on{background:#dcfce7}
+.links{display:grid;gap:6px;font-size:15px}
+.links div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.links code{background:var(--bg);border-radius:8px;padding:3px 8px;font-size:13px;word-break:break-all;font-family:ui-monospace,monospace}
+.links button{min-height:32px;font-size:13px;padding:0 10px}
+
+/* 작품 현황 */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;border-bottom:2px solid #eee;text-align:left;vertical-align:middle}
+th{font-weight:400;opacity:.6;font-size:13px}
+td img{width:84px;height:63px;object-fit:cover;border-radius:8px;border:2px solid var(--ink);display:block;cursor:zoom-in}
+.bar{width:110px;height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--bg);display:inline-block;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ccc;margin-right:4px}
+.dot.on{background:var(--green)}
+td .acts{display:flex;gap:4px;flex-wrap:wrap}
+td .acts button{min-height:32px;font-size:13px;padding:0 8px;border-width:2px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.toolbar .sp{flex:1}
+
+/* TV 전시회 */
+#tvGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tv{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px;cursor:pointer;display:grid;gap:4px;text-align:left}
+.tv img,.tv .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--bg);display:grid;place-items:center}
+.tv b{font-weight:400;font-size:19px}
+.tv span{font-size:15px;opacity:.75}
+body.tvmode{background:#fff}
+body.tvmode .tvhide{display:none!important}
+body.tvmode #tvGrid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+
+/* 크게 보기 */
+#viewer{position:fixed;inset:0;background:#111e;z-index:50;display:grid;grid-template-rows:auto 1fr auto;padding:14px;gap:10px}
+#viewer .vt{color:#fff;font-size:28px;text-align:center}
+#viewer img{max-width:100%;max-height:100%;margin:auto;display:block;border-radius:12px;background:#fff;object-fit:contain}
+#viewer .imgbox{min-height:0;display:grid}
+#viewer .vb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#viewer .vb button{min-height:52px;font-size:19px}
+
+.modal{position:fixed;inset:0;background:#1118;display:grid;place-items:center;z-index:60;padding:16px}
+.modal .card{padding:20px;display:grid;gap:12px;width:min(460px,100%)}
+.modal p{margin:0;white-space:pre-line;font-size:17px}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80;white-space:pre-line;text-align:center}
+#toast.on{opacity:1}
+#warn{background:var(--red);color:#fff;padding:10px 14px;border-radius:12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="card">
+    <h1>강북초 두들하우스 <span class="muted">선생님</span></h1>
+    <div class="muted">반을 고르고 비밀번호를 넣어 주세요.</div>
+    <div class="bans" id="loginBans"></div>
+    <input id="pw" type="password" inputmode="numeric" placeholder="비밀번호">
+    <button class="dark" id="loginBtn" style="min-height:54px;font-size:20px">들어가기</button>
+  </div>
+</section>
+
+<main id="app" class="wrap hidden">
+  <div id="warn" class="hidden"></div>
+  <header class="tvhide">
+    <h1>강북초 두들하우스</h1><span class="ban" id="banTag">3반</span><span class="muted" id="connTag">연결 중…</span>
+    <span class="sp"></span>
+    <button id="changeBan">반 바꾸기</button>
+  </header>
+  <nav class="tabs tvhide">
+    <button data-tab="ctl" class="on">🔒 켜기·끄기</button>
+    <button data-tab="list">📋 작품 현황</button>
+    <button data-tab="tv">🖼️ TV 전시회</button>
+  </nav>
+
+  <!-- 켜기·끄기 -->
+  <section id="tab-ctl" class="card big">
+    <div class="status">
+      <div class="ico" id="stIco">🔒</div>
+      <div class="txt"><b id="stTxt">잠겨 있어요</b><span class="muted" id="stSub">학생 태블릿에서 게임을 할 수 없어요.</span></div>
+      <div class="btns">
+        <button class="dark" id="openBtn">🔓 열기</button>
+        <button class="red" id="closeBtn">🔒 잠그기</button>
+      </div>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <div class="t"><b>🖼️ 전시회 열기</b><span class="muted">학생들이 친구 방에 놀러 가서 숨은 캐릭터를 찾고 스티커를 붙여요.</span></div>
+        <button class="sw" id="swGallery" aria-label="전시회 열기"></button>
+      </div>
+      <div class="opt">
+        <div class="t"><b>✏️ 가구 배치 마감</b><span class="muted">켜면 가구 배치 단계가 잠기고 그리기만 할 수 있어요. (2차시용)</span></div>
+        <button class="sw" id="swDraw" aria-label="가구 배치 마감"></button>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:19px">지금 들어와 있는 학생 <span id="onCount">0</span>명</h2>
+      <div class="chips" id="onChips"></div>
+    </div>
+    <div class="links">
+      <h2 style="font-size:19px;margin:0">주소</h2>
+      <div>학생용 <code id="lnStudent"></code><button data-copy="lnStudent">복사</button></div>
+      <div>TV 규칙 설명 <code id="lnHowto"></code><button data-copy="lnHowto">복사</button><button id="openHowto">열기</button></div>
+      <div>선생님 시연 <code id="lnDemo"></code><button data-copy="lnDemo">복사</button><button id="openDemo">열기</button></div>
+    </div>
+  </section>
+
+  <!-- 작품 현황 -->
+  <section id="tab-list" class="card big hidden">
+    <div class="toolbar">
+      <h2 style="margin:0">작품 현황</h2><span class="muted" id="listSum"></span>
+      <span class="sp"></span>
+      <button class="red" id="resetAll">🗑 이 반 작품 모두 지우기</button>
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>번호</th><th>이름</th><th>사진</th><th>단계</th><th>채우기</th><th>미션</th><th>숨은 캐릭터</th><th>스티커</th><th>마지막 저장</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="muted">채우기는 방을 50cm 칸으로 나눠 칸마다 선이 충분히 들어간 비율이에요 (벽·바닥·천장 75% + 가구 25%). 사진은 1분마다 새로 올라와요.</div>
+  </section>
+
+  <!-- TV 전시회 -->
+  <section id="tab-tv" class="hidden">
+    <div class="toolbar">
+      <h2 style="margin:0" class="tvtitle">🖼️ <span id="tvBan">3반</span> 두들하우스 전시회</h2>
+      <span class="sp"></span>
+      <button id="tvShow" class="dark">▶ 그린 과정 상영회</button>
+      <button id="tvFull">⛶ TV 모드</button>
+    </div>
+    <div id="tvGrid"></div>
+  </section>
+</main>
+
+<div id="viewer" class="hidden">
+  <div class="vt" id="vTitle"></div>
+  <div class="imgbox"><img id="vImg" alt=""></div>
+  <div class="vb">
+    <button id="vPrev">◀ 이전</button>
+    <button id="vPlay" class="dark">▶ 그린 과정 보기</button>
+    <button id="vNext">다음 ▶</button>
+    <button id="vClose">닫기</button>
+  </div>
+</div>
+
+<section class="modal hidden" id="confirm">
+  <div class="card">
+    <p id="cText"></p>
+    <div class="row"><button id="cNo">아니요</button><button class="red" id="cYes">확인</button></div>
+  </div>
+</section>
+<div id="toast"></div>
+
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBGeoUHm3P6_SnodXkL4pPe0ELxBKow7WE",
+  authDomain: "paperboom.firebaseapp.com",
+  databaseURL: "https://paperboom-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "paperboom",
+  storageBucket: "paperboom.firebasestorage.app",
+  messagingSenderId: "128502426641",
+  appId: "1:128502426641:web:433b6d35066051f076d5b0"
+};
+const DB_ROOT = 'doodlehouse';
+const TEACHER_PW = '1234';
+const TEACHER_FLAG = 'gbdoodle:teacherOK';
+const MISSION_N = 8;
+const STICKERS = ['👍', '😂', '🤩', '❤️'];
+const PARAMS = new URLSearchParams(location.search);
+const DEMO = PARAMS.has('demo');
+let BAN = Number(PARAMS.get('ban')) || 0;
+if (BAN < 1 || BAN > 5) BAN = 0;
+const $ = id => document.getElementById(id);
+const P = sub => `${DB_ROOT}/ban${BAN}/${sub}`;
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+function toast(msg, ms = 1800) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms); }
+function ask(text, yes, fn) {
+  $('cText').textContent = text; $('cYes').textContent = yes;
+  $('confirm').classList.remove('hidden');
+  $('cYes').onclick = () => { $('confirm').classList.add('hidden'); fn(); };
+  $('cNo').onclick = () => $('confirm').classList.add('hidden');
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ----- 저장소 (Firebase / 시험 모드) ----- */
+function makeDemoDB() {
+  const KEY = 'gbdoodle_demo_db';
+  let tree = {};
+  try { tree = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  const listeners = new Set();
+  const parts = p => p.split('/').filter(Boolean);
+  const getAt = p => parts(p).reduce((o, k) => (o == null ? undefined : o[k]), tree);
+  const clone = v => (v === undefined ? null : JSON.parse(JSON.stringify(v)));
+  const setAt = (p, v) => {
+    const ks = parts(p); let o = tree;
+    for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') { if (v == null) return; o[ks[i]] = {}; } o = o[ks[i]]; }
+    if (v == null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = JSON.parse(JSON.stringify(v));
+  };
+  const resolveTS = v => { if (v && typeof v === 'object') { if (v['.sv'] === 'timestamp') return Date.now(); for (const k in v) v[k] = resolveTS(v[k]); } return v; };
+  const notify = () => { for (const l of listeners) { const s = JSON.stringify(getAt(l.path) ?? null); if (s !== l.last) { l.last = s; l.cb(clone(getAt(l.path))); } } };
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(tree)); } catch (e) { console.warn(e); } notify(); };
+  addEventListener('storage', e => { if (e.key === KEY) { try { tree = JSON.parse(e.newValue || '{}'); } catch {} notify(); } });
+  return {
+    on(path, cb) { const l = { path, cb, last: JSON.stringify(getAt(path) ?? null) }; listeners.add(l); setTimeout(() => cb(clone(getAt(path))), 0); return () => listeners.delete(l); },
+    get: async p => clone(getAt(p)),
+    set: async (p, v) => { setAt(p, resolveTS(clone(v))); persist(); },
+    update: async (p, obj) => { for (const k in obj) setAt(p + '/' + k, resolveTS(clone(obj[k]))); persist(); },
+    remove: async p => { setAt(p, null); persist(); },
+    TS: () => ({ '.sv': 'timestamp' }),
+    onConnected: cb => setTimeout(() => cb(true), 0),
+    onOffset: cb => cb(0)
+  };
+}
+async function makeFireDB() {
+  if (!window.firebase) throw new Error('Firebase를 불러오지 못했어요');
+  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+  await withTimeout(firebase.auth().signInAnonymously(), 12000);
+  const db = firebase.database();
+  return {
+    on(path, cb) { const r = db.ref(path); const h = s => cb(s.val()); r.on('value', h); return () => r.off('value', h); },
+    get: p => db.ref(p).once('value').then(s => s.val()),
+    set: (p, v) => db.ref(p).set(v),
+    update: (p, v) => db.ref(p).update(v),
+    remove: p => db.ref(p).remove(),
+    TS: () => firebase.database.ServerValue.TIMESTAMP,
+    onConnected: cb => db.ref('.info/connected').on('value', s => cb(!!s.val())),
+    onOffset: cb => db.ref('.info/serverTimeOffset').on('value', s => cb(s.val() || 0))
+  };
+}
+let DB = null, OFFSET = 0;
+let CTRL = {}, CARDS = {}, STUDENTS = {}, ONLINE = {}, STK = {};
+let subs = [];
+
+/* ----- 로그인 ----- */
+function renderLoginBans() {
+  const w = $('loginBans'); w.innerHTML = '';
+  for (let n = 1; n <= 5; n++) {
+    const b = document.createElement('button');
+    b.textContent = n + '반';
+    b.className = BAN === n ? 'on' : '';
+    b.onclick = () => { BAN = n; renderLoginBans(); $('pw').focus(); };
+    w.appendChild(b);
+  }
+}
+renderLoginBans();
+try { if (Date.now() - Number(localStorage.getItem(TEACHER_FLAG) || 0) < 12 * 3600e3) $('pw').value = TEACHER_PW; } catch {}
+$('pw').onkeydown = e => { if (e.key === 'Enter') $('loginBtn').click(); };
+$('loginBtn').onclick = async () => {
+  if (!BAN) return toast('반을 먼저 골라 주세요');
+  if ($('pw').value !== TEACHER_PW) { $('pw').value = ''; return toast('비밀번호가 달라요'); }
+  try { localStorage.setItem(TEACHER_FLAG, String(Date.now())); } catch {}
+  const u = new URL(location.href); u.searchParams.set('ban', BAN); history.replaceState(null, '', u);
+  $('login').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  if (!DB) {
+    try { DB = DEMO ? makeDemoDB() : await makeFireDB(); }
+    catch (e) { console.error(e); $('warn').textContent = '인터넷(Firebase)에 연결하지 못했어요. 새로고침해 주세요.'; $('warn').classList.remove('hidden'); return; }
+    DB.onConnected(c => { $('connTag').textContent = c ? (DEMO ? '시험 모드' : '● 연결됨') : '○ 연결 끊김'; $('connTag').style.color = c ? 'var(--green)' : 'var(--red)'; });
+    DB.onOffset(o => { OFFSET = o; });
+  }
+  startBan();
+};
+$('changeBan').onclick = () => { subs.forEach(f => f()); subs = []; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); renderLoginBans(); };
+
+function studentURL(extra = '') {
+  const u = new URL('index.html', location.href);
+  u.search = ''; u.searchParams.set('ban', BAN);
+  if (DEMO) u.searchParams.set('demo', '');
+  return u.toString().replace('demo=', 'demo') + extra;
+}
+function startBan() {
+  subs.forEach(f => f()); subs = [];
+  $('banTag').textContent = BAN + '반';
+  $('tvBan').textContent = BAN + '반';
+  $('lnStudent').textContent = studentURL();
+  $('lnHowto').textContent = new URL('howto.html', location.href).toString().split('?')[0];
+  $('lnDemo').textContent = studentURL('&teacher');
+  subs.push(DB.on(P('control'), v => { CTRL = v || {}; renderCtl(); }));
+  subs.push(DB.on(P('online'), v => { ONLINE = v || {}; renderCtl(); renderList(); }));
+  subs.push(DB.on(P('cards'), v => { CARDS = v || {}; renderList(); renderTV(); }));
+  subs.push(DB.on(P('students'), v => { STUDENTS = v || {}; renderList(); }));
+  subs.push(DB.on(P('stickers'), v => { STK = v || {}; renderList(); renderTV(); }));
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+  const t = $(b.dataset.copy).textContent;
+  navigator.clipboard?.writeText(t).then(() => toast('복사했어요'), () => toast(t, 4000));
+});
+$('openHowto').onclick = () => open('howto.html', '_blank');
+$('openDemo').onclick = () => open(studentURL('&teacher'), '_blank');
+
+/* ----- 탭 ----- */
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  for (const t of ['ctl', 'list', 'tv']) $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab);
+});
+
+/* ----- 켜기·끄기 ----- */
+function isOpen() {
+  if (!CTRL.open) return false;
+  if (CTRL.openedAt && Date.now() + OFFSET - CTRL.openedAt > 12 * 3600e3) return false;
+  return true;
+}
+function renderCtl() {
+  const open = isOpen();
+  $('stIco').textContent = open ? '🔓' : '🔒';
+  $('stTxt').textContent = open ? '열려 있어요' : '잠겨 있어요';
+  $('stSub').textContent = open ? '학생들이 게임을 하고 있어요. 수업이 끝나면 꼭 잠가 주세요.' : (CTRL.open ? '열고 12시간이 지나 저절로 잠겼어요.' : '학생 태블릿에서 게임을 할 수 없어요.');
+  $('openBtn').disabled = open; $('openBtn').style.opacity = open ? '.35' : '';
+  $('closeBtn').disabled = !open; $('closeBtn').style.opacity = !open ? '.35' : '';
+  $('swGallery').classList.toggle('on', !!CTRL.gallery);
+  $('swDraw').classList.toggle('on', !!CTRL.drawOnly);
+  const on = Object.entries(ONLINE).sort((a, b) => a[0] - b[0]);
+  $('onCount').textContent = on.length;
+  $('onChips').innerHTML = on.length ? on.map(([n, v]) => `<span class="chip on">${n}번 ${esc(v?.name)}</span>`).join('') : '<span class="muted">아직 아무도 없어요</span>';
+}
+$('openBtn').onclick = () => DB.update(P('control'), { open: true, openedAt: DB.TS() }).then(() => toast('🔓 열었어요! 학생들이 시작할 수 있어요'));
+$('closeBtn').onclick = () => DB.update(P('control'), { open: false }).then(() => toast('🔒 잠갔어요'));
+$('swGallery').onclick = () => DB.update(P('control'), { gallery: !CTRL.gallery }).then(() => toast(!CTRL.gallery ? '🖼️ 전시회를 닫았어요' : '🖼️ 전시회를 열었어요'));
+$('swDraw').onclick = () => DB.update(P('control'), { drawOnly: !CTRL.drawOnly });
+
+/* ----- 작품 현황 ----- */
+const STAGE = { layout: '가구 배치', draw: '그리기' };
+function ago(t) {
+  if (!t) return '-';
+  const s = Math.max(0, Math.round((Date.now() + OFFSET - t) / 1000));
+  if (s < 60) return '방금';
+  if (s < 3600) return Math.floor(s / 60) + '분 전';
+  if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+  const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+function stickerText(num) {
+  const cnt = {};
+  for (const e of Object.values(STK[num] || {})) cnt[e] = (cnt[e] || 0) + 1;
+  return STICKERS.filter(e => cnt[e]).map(e => e + cnt[e]).join(' ') || '-';
+}
+function allNums() {
+  const s = new Set([...Object.keys(STUDENTS), ...Object.keys(CARDS)].map(Number).filter(Boolean));
+  return [...s].sort((a, b) => a - b);
+}
+function renderList() {
+  const nums = allNums();
+  const fills = nums.map(n => CARDS[n]?.fill || 0);
+  const avg = fills.length ? Math.round(fills.reduce((a, b) => a + b, 0) / fills.length) : 0;
+  $('listSum').textContent = `${nums.length}명 · 평균 채우기 ${avg}%`;
+  $('rows').innerHTML = nums.map(n => {
+    const c = CARDS[n] || {}, st = STUDENTS[n] || {};
+    const name = c.name || st.name || '';
+    const fill = c.fill || 0;
+    return `<tr>
+      <td>${n}</td>
+      <td><span class="dot ${ONLINE[n] ? 'on' : ''}"></span>${esc(name)}<div class="muted">${esc(c.title || '')}</div></td>
+      <td>${c.thumb ? `<img src="${c.thumb}" data-view="${n}" alt="">` : '<span class="muted">-</span>'}</td>
+      <td>${STAGE[c.stage] || '-'}</td>
+      <td><span class="bar"><i style="width:${fill}%"></i></span>${fill}%</td>
+      <td>${c.missions ?? 0}/${MISSION_N}</td>
+      <td>${c.hidden ?? 0}마리</td>
+      <td>${stickerText(n)}</td>
+      <td>${ago(c.at || st.at)}</td>
+      <td><div class="acts">
+        <button data-view="${n}">크게</button>
+        <button data-play="${n}">▶ 과정</button>
+        <button data-del="${n}">🗑</button>
+      </div></td></tr>`;
+  }).join('') || '<tr><td colspan="10" class="muted">아직 들어온 학생이 없어요.</td></tr>';
+  $('rows').querySelectorAll('[data-view]').forEach(b => b.onclick = () => openViewer(Number(b.dataset.view)));
+  $('rows').querySelectorAll('[data-play]').forEach(b => b.onclick = () => playShow(Number(b.dataset.play)));
+  $('rows').querySelectorAll('[data-del]').forEach(b => b.onclick = () => delStudent(Number(b.dataset.del)));
+}
+const token = () => Math.random().toString(36).slice(2, 10);
+function delStudent(n) {
+  const name = CARDS[n]?.name || STUDENTS[n]?.name || '';
+  ask(`${n}번 ${name}의 작품을 지울까요?\n지우면 되돌릴 수 없고, 그 태블릿은 번호 고르기부터 다시 해요.`, '지우기', async () => {
+    const upd = {};
+    for (const k of ['works', 'cards', 'posters', 'students', 'online', 'stickers', 'finds']) upd[`${k}/${n}`] = null;
+    const [stk, fnd] = await Promise.all([DB.get(P('stickers')), DB.get(P('finds'))]);
+    for (const o of Object.keys(stk || {})) if (Number(o) !== n && stk[o]?.[n] !== undefined) upd[`stickers/${o}/${n}`] = null;
+    for (const o of Object.keys(fnd || {})) if (Number(o) !== n && fnd[o]?.[n] !== undefined) upd[`finds/${o}/${n}`] = null;
+    upd[`resets/${n}`] = token();
+    await DB.update(`${DB_ROOT}/ban${BAN}`, upd);
+    toast(`${n}번 작품을 지웠어요`);
+  });
+}
+$('resetAll').onclick = () => ask(`${BAN}반 작품을 모두 지울까요?\n모든 학생의 그림이 사라지고, 태블릿은 번호 고르기부터 다시 해요.\n되돌릴 수 없어요.`, '모두 지우기', async () => {
+  const upd = {};
+  for (const n of allNums()) upd[`resets/${n}`] = token();
+  for (const k of ['works', 'cards', 'posters', 'students', 'online', 'stickers', 'finds']) upd[k] = null;
+  await DB.update(`${DB_ROOT}/ban${BAN}`, upd);
+  toast('모두 지웠어요');
+});
+
+/* ----- TV 전시회 ----- */
+function tvList() { return allNums().filter(n => CARDS[n]); }
+function renderTV() {
+  const list = tvList();
+  $('tvGrid').innerHTML = list.map(n => {
+    const c = CARDS[n];
+    return `<div class="tv" data-n="${n}">
+      ${c.thumb ? `<img src="${c.thumb}" alt="">` : '<div class="noimg">사진 준비 중</div>'}
+      <b>${n}번 ${esc(c.name)}</b>
+      <span>${esc(c.title || '제목 없음')}</span>
+      <span>채우기 ${c.fill || 0}% · 🐣 ${c.hidden || 0} · ${stickerText(n)}</span>
+    </div>`;
+  }).join('') || '<p class="muted">아직 올라온 작품이 없어요.</p>';
+  $('tvGrid').querySelectorAll('.tv').forEach(el => el.onclick = () => openViewer(Number(el.dataset.n)));
+}
+$('tvFull').onclick = () => {
+  document.body.classList.toggle('tvmode');
+  if (document.body.classList.contains('tvmode')) document.documentElement.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+};
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('tvmode'); });
+function playShow(n) { open(studentURL(`&teacher&show=${n}`), '_blank'); }
+$('tvShow').onclick = () => { const l = tvList(); if (!l.length) return toast('아직 작품이 없어요'); playShow(l[0]); };
+
+let VIEW = 0;
+async function openViewer(n) {
+  VIEW = n;
+  const c = CARDS[n] || {};
+  $('vTitle').textContent = `${n}번 ${c.name || ''} · ${c.title || '제목 없음'}`;
+  $('vImg').src = c.thumb || '';
+  $('viewer').classList.remove('hidden');
+  try {
+    const p = await DB.get(P(`posters/${n}`));
+    if (p?.img && VIEW === n) $('vImg').src = p.img;
+  } catch {}
+}
+const stepView = d => { const l = tvList(); if (!l.length) return; const i = l.indexOf(VIEW); openViewer(l[(i + d + l.length) % l.length]); };
+$('vPrev').onclick = () => stepView(-1);
+$('vNext').onclick = () => stepView(1);
+$('vClose').onclick = () => $('viewer').classList.add('hidden');
+$('vPlay').onclick = () => playShow(VIEW);
+addEventListener('keydown', e => {
+  if ($('viewer').classList.contains('hidden')) return;
+  if (e.key === 'ArrowLeft') stepView(-1);
+  if (e.key === 'ArrowRight') stepView(1);
+  if (e.key === 'Escape') $('vClose').click();
+});
+setInterval(() => { renderCtl(); renderList(); }, 30000);
+</script>
+</body>
+</html>
