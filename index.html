@@ -621,6 +621,28 @@ body.play .hide-play{opacity:0;pointer-events:none}
 #works .usage.warn .bar i{background:var(--red)}
 
 /* ===== 강북초 두들하우스 추가 ===== */
+/* 두들 예시 도감 */
+#book .card{width:min(980px,100%)}
+.book-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.book-tabs button{min-height:38px;font-size:15px;padding:0 12px}
+.book-body{display:grid;grid-template-columns:1fr 250px;gap:12px;min-height:0}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:max-content;align-content:start;gap:8px;max-height:52vh;overflow:auto;padding:3px}
+.book-card{display:grid;place-items:center;gap:2px;padding:6px 4px;min-height:0;border-radius:14px}
+.book-card canvas{width:72px;height:72px}
+.book-card small{font-size:12.5px}
+.book-card.on{background:#fff3c4;color:var(--ink);box-shadow:0 0 0 3px var(--red)}
+.book-side{display:grid;gap:7px;align-content:start;justify-items:stretch;text-align:center}
+.book-side canvas{width:100%;aspect-ratio:1;border:3px solid var(--ink);border-radius:16px;background:#fff}
+.book-side b{font-weight:400;font-size:20px}
+.book-side button{min-height:42px;font-size:15px}
+#refCard{position:fixed;right:12px;top:72px;z-index:13;padding:8px;width:170px;display:grid;gap:4px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+#refCard .ref-top{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+#refCard .ref-top button{min-height:28px;min-width:28px;padding:0;font-size:14px}
+#refCv{width:100%;aspect-ratio:1;cursor:pointer}
+#refCard small{font-size:11px;opacity:.6}
+body.visiting #refCard{display:none!important}
+@media (max-width:760px){.book-body{grid-template-columns:1fr}.book-side{grid-template-columns:120px 1fr;align-items:center}.book-side canvas{grid-row:span 4}}
+
 /* 선생님 잠금 화면 */
 #lock{
   position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;
@@ -639,7 +661,7 @@ body.play .hide-play{opacity:0;pointer-events:none}
 #whoPick .banrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #whoPick .banrow strong{font-size:22px;font-weight:400;background:var(--ink);color:#fff;border-radius:10px;padding:2px 12px}
 #whoPick .banrow button{min-height:36px;font-size:14px}
-.numgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.numgrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
 .numgrid button{min-width:0;min-height:40px;padding:0;font-size:17px;border-width:2px}
 #resumeBox{display:grid;gap:8px}
 #resumeBox .resume-who{font-size:22px}
@@ -665,6 +687,9 @@ body.play .hide-play{opacity:0;pointer-events:none}
 .char-slots button small{position:absolute;bottom:2px;left:0;right:0;font-size:11px;opacity:.6}
 .char-pen{display:flex;gap:6px;justify-content:center}
 .stamp-btn canvas{width:26px;height:26px;display:block}
+.pat-btn{display:grid;place-items:center;gap:0;padding:2px 6px!important;min-height:42px}
+.pat-btn canvas{width:36px!important;height:20px!important}
+.pat-btn small{font-size:10.5px;line-height:1}
 .stamp-btn.on{background:#fff3c4;color:var(--ink);box-shadow:0 0 0 2px var(--red)}
 .pal-sep{width:2px;height:26px;background:#ddd}
 
@@ -871,17 +896,19 @@ body.visiting #hud-top,body.visiting #toolsWrap,body.visiting #catalog,body.visi
   <div id="subPalette" class="card hidden"></div>
   <div id="tools" class="card">
     <span id="modeTag">둘러보기</span>
-    <button class="sz" data-sz="0.012" aria-label="아주 가는 펜" title="아주 가는 펜"><span class="dot" style="width:4px;height:4px"></span></button>
-    <button class="sz" data-sz="0.022" aria-label="가는 펜" title="가는 펜"><span class="dot" style="width:7px;height:7px"></span></button>
-    <button class="sz" data-sz="0.040" aria-label="보통 펜" title="보통 펜"><span class="dot" style="width:11px;height:11px"></span></button>
-    <button class="sz" data-sz="0.080" aria-label="굵은 펜" title="굵은 펜"><span class="dot" style="width:17px;height:17px"></span></button>
+    <button class="sz" data-sz="0.025" aria-label="가는 마커" title="가는 마커 (작은 무늬)"><span class="dot" style="width:5px;height:5px"></span></button>
+    <button class="sz" data-sz="0.040" aria-label="보통 마커" title="보통 마커"><span class="dot" style="width:9px;height:9px"></span></button>
+    <button class="sz" data-sz="0.060" aria-label="두들 마커" title="두들 마커 (추천!)"><span class="dot" style="width:13px;height:13px"></span></button>
+    <button class="sz" data-sz="0.095" aria-label="왕 마커" title="왕 마커 (큰 테두리)"><span class="dot" style="width:18px;height:18px"></span></button>
     <button id="colorToggleBtn" title="잉크 색 고르기"><span id="colorDot" class="dot" style="width:15px;height:15px;border:2px solid #111"></span></button>
-    <button id="stampToggleBtn" title="두들 미니 도장">★ 도장</button>
+    <button id="patternBtn" title="끌고 가면 무늬가 깔리는 펜">🌀 무늬</button>
+    <button id="guideBtn" title="면을 누르면 연회색 칸 밑그림이 깔려요">🧩 칸</button>
+    <button id="stampToggleBtn" title="내 캐릭터 도장">★ 도장</button>
     <button id="eraser">지우개</button>
     <button id="undo" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)">↩</button>
     <button id="redo" aria-label="다시 하기" title="다시 하기 (Ctrl+Y)">↪</button>
     <span class="sep"></span>
-    <button id="ideaBtn" title="뭐 그릴지 고민될 때!">💡</button>
+    <button id="bookBtn" title="두들 예시 도감 — 보고 따라 그려요">📖 예시</button>
     <button id="photoBtn" class="red-btn">작품 완성</button>
   </div>
 </div>
@@ -1056,6 +1083,31 @@ body.visiting #hud-top,body.visiting #toolsWrap,body.visiting #catalog,body.visi
   </div>
 </div>
 
+<!-- 두들 예시 도감 -->
+<section class="modal" id="book">
+  <div class="card">
+    <h2>📖 두들 예시 도감</h2>
+    <p class="hint">마음에 드는 두들을 누르면 그리는 순서가 나와요. <b>보고 직접 따라 그려요!</b> 칸 안을 채울 땐 '무늬'를 봐요.</p>
+    <div class="book-tabs" id="bookTabs"></div>
+    <div class="book-body">
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="book-side">
+        <canvas id="bookBig" width="320" height="320"></canvas>
+        <b id="bookName"></b>
+        <button id="bookReplay">▶ 다시 보기</button>
+        <button id="bookRandom">🎲 오늘의 두들</button>
+        <button id="bookPin" class="dark-btn">📌 옆에 띄우고 따라 그리기</button>
+      </div>
+    </div>
+    <div class="row"><button id="bookClose">닫기</button></div>
+  </div>
+</section>
+<div id="refCard" class="card hidden">
+  <div class="ref-top"><span id="refName"></span><button id="refClose" aria-label="닫기">✕</button></div>
+  <canvas id="refCv" width="200" height="200" title="누르면 다시 보여 줘요"></canvas>
+  <small>보고 따라 그려요 · 누르면 다시</small>
+</div>
+
 <!-- Help Modal -->
 <section class="modal" id="help">
   <div class="card">
@@ -1063,7 +1115,8 @@ body.visiting #hud-top,body.visiting #toolsWrap,body.visiting #catalog,body.visi
     <ul>
       <li><b>먼저 · 나만의 캐릭터</b>: <kbd>★ 도장</kbd> → <kbd>＋ 캐릭터</kbd>에서 나만의 두들 캐릭터를 그려요. 저장하면 도장이 돼요!</li>
       <li><b>1차시 · 가구 배치</b>: 아래 목록을 누르면 내 앞에 놓여요. 끌어서 옮기고, <kbd>↻ 돌리기</kbd>·<kbd>－/＋ 크기</kbd>·<kbd>복제</kbd>로 꾸며요. 스탠드·노트북·어항은 책상 위에도 올라가요.</li>
-      <li><b>그리기</b>: 펜 크기(●)를 누르면 그리기 모드! 같은 버튼을 한 번 더 누르면 둘러보기로 돌아가요. 검은 펜으로 먼저 채우고 색은 포인트로만 써요.</li>
+      <li><b>그리기</b>: 마커 굵기(●)를 누르면 그리기 모드! 같은 버튼을 한 번 더 누르면 둘러보기로 돌아가요. 세 번째 <b>두들 마커</b>를 추천해요.</li>
+      <li><b>막막할 땐</b>: <kbd>📖 예시</kbd>에서 보고 따라 그리기, <kbd>🧩 칸</kbd>으로 벽에 회색 칸 깔기, <kbd>🌀 무늬</kbd>로 칸 사이 틈 채우기!</li>
       <li><b>채우기 지수 &amp; 빈 곳</b>: 방을 작은 칸으로 나눠서, 칸마다 선이 충분히 들어가야 채운 걸로 쳐요. <kbd>🔍 빈 곳</kbd>을 누르면 덜 채운 곳이 분홍색으로 보여요.</li>
       <li><b>숨은 캐릭터</b>: 내 캐릭터 도장을 방 구석구석에 숨겨요. 전시회에서 친구들이 찾으러 와요!</li>
       <li><b>이동·시선·높이</b>: 왼쪽 조이스틱 또는 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>·<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>로 이동, 오른쪽 조이스틱이나 화면 끌기로 시선, <kbd>▲</kbd><kbd>▼</kbd> 또는 <kbd>Space</kbd>/<kbd>Shift</kbd>로 날아올라 천장도 그려요.</li>
@@ -1189,9 +1242,79 @@ const COLORS = [
   { id: 5, hex: '#16a34a', name: '민트 초록' },
   { id: 6, hex: '#777777', name: '만화 회색' },
   { id: 7, hex: '#f97316', name: '오렌지' },
-  { id: 8, hex: '#7c3aed', name: '보라' }
+  { id: 8, hex: '#7c3aed', name: '보라' },
+  { id: 9, hex: '#d6d6d6', name: '밑그림' }
 ];
 const COLOR_HEX = COLORS.map(c => c.hex);
+/* ----- 칸 나누기 밑그림 (연회색, 채우기 지수에 안 들어감) ----- */
+const GUIDE_CODE = 9;
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+// U, V = 면의 가로·세로 (방 단위). 돌려주는 선은 면 좌표 (0~U, 0~V)
+function genGuide(kind, U, V, seed) {
+  const rnd = mulberry(seed);
+  const polys = [];
+  const base = Math.max(0.32, Math.min(1.15, Math.min(U, V) / 2.2));
+  if (kind === 'cloud') {
+    const d = base, R = d * 0.56, rowH = d * 0.87;
+    for (let r = -1, y = 0; y < V + d; r++, y = r * rowH) {
+      for (let x = (r & 1 ? d / 2 : 0) - d; x < U + d; x += d) {
+        const cx = x + (rnd() - 0.5) * d * 0.12, cy = y + (rnd() - 0.5) * d * 0.12;
+        const rr = R * (0.92 + rnd() * 0.14), rot = rnd() * 6.283, n = 6 + Math.floor(rnd() * 2);
+        const pts = [];
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          const k = rr * (0.84 + 0.16 * Math.abs(Math.sin((n / 2) * (a + rot))));
+          pts.push([cx + Math.cos(a) * k, cy + Math.sin(a) * k]);
+        }
+        polys.push(pts);
+      }
+    }
+  } else if (kind === 'brick') {
+    const bw = base * 1.15, bh = base * 0.55;
+    for (let r = 0, y = 0; y <= V + bh; r++, y = r * bh) {
+      polys.push([[-0.2, y], [U + 0.2, y]]);
+      for (let x = (r & 1 ? bw / 2 : 0); x < U + bw; x += bw) polys.push([[x, y], [x, y + bh]]);
+    }
+  } else {
+    // 덩어리(퍼즐) 칸: 흔들린 격자를 부드러운 곡선으로 이어요
+    const g = base, nx = Math.ceil(U / g) + 3, ny = Math.ceil(V / g) + 3;
+    const P = [];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) P.push([(i - 1) * g + (rnd() - 0.5) * g * 0.55, (j - 1) * g + (rnd() - 0.5) * g * 0.55]);
+    const at = (i, j) => P[j * nx + i];
+    const edge = (a, b) => {
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+      const off = (rnd() - 0.5) * 0.45;
+      const cx = mx - dy * off, cy = my + dx * off;
+      const pts = [];
+      for (let t = 0; t <= 1.0001; t += 0.1) {
+        const u = 1 - t;
+        pts.push([u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]);
+      }
+      polys.push(pts);
+    };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      if (i + 1 < nx) edge(at(i, j), at(i + 1, j));
+      if (j + 1 < ny) edge(at(i, j), at(i, j + 1));
+    }
+  }
+  // 면 밖으로 너무 나간 선은 빼요
+  return polys.filter(pl => pl.some(([x, y]) => x > -0.05 && x < U + 0.05 && y > -0.05 && y < V + 0.05));
+}
+
+/* ----- 무늬 펜 ----- */
+const PATTERNS = [
+  { id: 'zigzag', name: '지그재그', icon: '〰' },
+  { id: 'wave', name: '물결', icon: '∿' },
+  { id: 'maze', name: '미로', icon: '⊓' },
+  { id: 'loops', name: '고리', icon: 'ℓ' },
+  { id: 'scales', name: '비늘', icon: '⌒' },
+  { id: 'ticks', name: '줄무늬', icon: '‖' },
+  { id: 'dots', name: '점', icon: '•' }
+];
+
 
 class PaintSurface {
   constructor(key, w, h, aniso) {
@@ -2494,7 +2617,8 @@ class OffscreenShot {
 }
 
 const FONT_STACK = '"Jua", system-ui, sans-serif';
-const REC_LEAD = 1.2, REC_DUR = 15.7;
+// 0~13.2초: 그린 순서대로 그려짐 → 13.2~17초: 방을 크게 돌며 대공개 → 17~19.5초: 제목
+const REC_LEAD = 1.2, REC_SPIN = 15.7, REC_REVEAL = 13.2, REC_DUR = 19.5;
 const PIP = { w: 0.3, margin: 0.022, aspect: 0.75 };
 function pipRect(W, H) {
   const w = Math.round(W * PIP.w), h = Math.round(w * PIP.aspect), m = Math.round(W * PIP.margin);
@@ -2565,7 +2689,17 @@ class TimelapseRecorder {
       ctx.fillText(info.name + ' · 작품영상', w / 2, h / 2 + 56 * sc);
       ctx.restore();
     }
-    const outroA = smoothstep(13.2, 13.8, t);
+    // 대공개 순간: '완성!' 반짝
+    const pop = smoothstep(REC_REVEAL, REC_REVEAL + 0.4, t) * (1 - smoothstep(REC_REVEAL + 2.6, REC_REVEAL + 3.2, t));
+    if (pop > 0) {
+      ctx.save(); ctx.globalAlpha = pop;
+      ctx.textAlign = 'center'; ctx.font = `${64 * sc}px ${FONT_STACK}`;
+      ctx.lineWidth = 10 * sc; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round';
+      ctx.strokeText('✨ 완성! ✨', w / 2, 92 * sc);
+      ctx.fillStyle = '#111'; ctx.fillText('✨ 완성! ✨', w / 2, 92 * sc);
+      ctx.restore();
+    }
+    const outroA = smoothstep(REC_DUR - 2.6, REC_DUR - 2.0, t);
     if (outroA > 0) {
       ctx.save(); ctx.globalAlpha = outroA;
       const bh = (info.intro ? 118 : 84) * sc, bw = w * 0.7, bx = (w - bw) / 2, by = h - bh - 70 * sc;
@@ -2910,7 +3044,7 @@ const STAMPS = [
  * ============================================================================ */
 const MAX_ITEMS = 40;          // 갤럭시탭 메모리를 생각해 40개까지
 const COV_CELL = 0.5;          // 채우기 지수 칸 크기 (방 단위)
-const COV_FULL = 0.06;         // 칸 안에 잉크가 이만큼(6%) 있어야 '채움'
+const COV_FULL = 0.10;         // 칸 안에 잉크가 이만큼(10%) 있어야 '채움' (마커 선 하나로는 부족)
 const ITEM_DONE = 0.35;        // 가구 하나가 '두들로 변신'했다고 보는 기준
 const SHELL_KEYS = ['room.0', 'room.1', 'room.2', 'room.3', 'room.4', 'room.5'];
 const ZONE_OF = { 'room.2': 'front', 'room.3': 'back', 'room.4': 'left', 'room.5': 'right', 'room.0': 'floor', 'room.1': 'ceiling' };
@@ -3053,11 +3187,12 @@ class DoodleEngine {
   }
 
   addLights(sc) {
-    const d1 = new THREE.DirectionalLight(0xfff6ea, 0.95);
+    // 미스터 두들처럼 새하얀 방: 그림자는 아주 옅게
+    const d1 = new THREE.DirectionalLight(0xffffff, 0.55);
     d1.position.set(5, 9, 6);
-    const d2 = new THREE.DirectionalLight(0xeaf2ff, 0.35);
+    const d2 = new THREE.DirectionalLight(0xffffff, 0.3);
     d2.position.set(-6, 3, -4);
-    sc.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c5, 2.25), d1, d2);
+    sc.add(new THREE.HemisphereLight(0xffffff, 0xf1f1f1, 2.75), d1, d2);
   }
 
   invalidate() { this.needs = true; }
@@ -3831,6 +3966,91 @@ class DoodleEngine {
     this.strokesChanged(stroke, this.strokes.length - 1);
   }
 
+
+  /* ----- 칸 나누기 밑그림: 면을 누르면 연회색 칸이 깔려요 ----- */
+  guideAt(cx, cy) {
+    const h = this.hitAt(cx, cy);
+    if (!h) return;
+    const surf = this.faceByKey.get(h.k)?.paint;
+    if (!surf) return;
+    const U = surf.W / surf.unit, V = surf.H / surf.unit;
+    const polys = genGuide(this.guideKind || 'cloud', U, V, (Math.random() * 1e9) | 0);
+    const w = roundN(Math.max(0.012, Math.min(0.028, Math.min(U, V) * 0.012)), 1000);
+    const cl = x => roundN(Math.max(-0.09, Math.min(1.09, x)), 10000);
+    const parts = polys.map(pl => {
+      const pts = [];
+      for (const [x, y] of pl) pts.push(cl(x / U), cl(y / V), w);
+      return { k: h.k, pts };
+    });
+    if (!parts.length) return;
+    const stroke = { c: GUIDE_CODE, e: false, h: 0, parts };
+    const patch = this.stash.begin();
+    this.patch = patch;
+    for (const p of parts) this.drawPart(p, GUIDE_CODE);
+    this.patch = null;
+    this.strokes.push(stroke);
+    this.patches.set(stroke, patch);
+    this.redoStack = [];
+    this.strokesChanged(stroke, this.strokes.length - 1);
+    this.cb.onToast('회색 칸이 생겼어요!\n테두리를 따라 그리고 칸 안을 두들로 채워요 ✏️');
+  }
+
+  /* ----- 무늬 펜: 끌고 간 길을 따라 무늬가 깔려요 ----- */
+  patternPoint(cur, h) {
+    const surf = this.faceByKey.get(h.k)?.paint;
+    if (!surf) return;
+    const U = surf.W / surf.unit, V = surf.H / surf.unit;
+    const X = h.u * U, Y = h.v * V;
+    if (cur.distF === undefined) cur.distF = THREE.MathUtils.clamp(h.point.distanceTo(this.camera.position) / (8 * this.zoom), 0.25, 1.25);
+    const f = cur.distF * (this.patScale || 1);
+    const S = 0.2 * f, A = 0.085 * f, w = roundN(Math.max(0.01, this.size * 0.45 * cur.distF), 1000);
+    let ps = cur.pat;
+    if (!ps || ps.k !== h.k || Math.hypot(X - ps.x, Y - ps.y) > 1.0) {
+      cur.pat = { k: h.k, x: X, y: Y, s: 0, next: S * 0.5, line: null };
+      return;
+    }
+    const dx = X - ps.x, dy = Y - ps.y, L = Math.hypot(dx, dy);
+    if (L < 0.02 * f) return;
+    const tx = dx / L, ty = dy / L, nx = -ty, ny = tx;
+    const kind = this.patternId || 'zigzag';
+    const code = cur.s.c;
+    const uvp = (x, y, ww = w) => [roundN(x / U, 10000), roundN(y / V, 10000), ww];
+    const emit = pts => { const part = { k: h.k, pts }; cur.s.parts.push(part); this.drawPart(part, code); };
+    if (kind === 'zigzag' || kind === 'wave' || kind === 'maze' || kind === 'loops') {
+      const n = Math.max(1, Math.ceil(L / (0.022 * f)));
+      for (let i = 1; i <= n; i++) {
+        const bx = ps.x + (dx * i) / n, by = ps.y + (dy * i) / n, s = ps.s + (L * i) / n;
+        const ph = s / S;
+        let on = 0, ot = 0;
+        if (kind === 'zigzag') on = A * (2 * Math.abs(2 * (ph - Math.floor(ph + 0.5))) - 1);
+        else if (kind === 'wave') on = A * Math.sin(ph * Math.PI * 2);
+        else if (kind === 'maze') on = A * (Math.sin(ph * Math.PI * 2) >= 0 ? 1 : -1);
+        else { const R = S * 0.45, a = ph * Math.PI * 2; ot = -R * Math.sin(a); on = R * (1 - Math.cos(a)) - R; }
+        if (!ps.line) { ps.line = { k: h.k, pts: [] }; cur.s.parts.push(ps.line); }
+        ps.line.pts.push(...uvp(bx + nx * on + tx * ot, by + ny * on + ty * ot));
+        this.drawPart(ps.line, code, Math.max(0, ps.line.pts.length / 3 - 1));
+      }
+    } else {
+      while (ps.next <= ps.s + L) {
+        const r = (ps.next - ps.s) / L, bx = ps.x + dx * r, by = ps.y + dy * r;
+        if (kind === 'dots') {
+          emit([...uvp(bx, by, roundN(w * 2.8, 1000)), ...uvp(bx + 0.002, by, roundN(w * 2.8, 1000))]);
+        } else if (kind === 'ticks') {
+          emit([...uvp(bx - nx * A, by - ny * A), ...uvp(bx + nx * A, by + ny * A)]);
+        } else {
+          const cxx = bx - tx * S / 2, cyy = by - ty * S / 2, R = S / 2, pts = [];
+          for (let j = 0; j <= 10; j++) {
+            const th = (j / 10) * Math.PI;
+            pts.push(...uvp(cxx - tx * R * Math.cos(th) + nx * R * Math.sin(th), cyy - ty * R * Math.cos(th) + ny * R * Math.sin(th)));
+          }
+          emit(pts);
+        }
+        ps.next += S;
+      }
+    }
+    ps.x = X; ps.y = Y; ps.s += L;
+  }
+
   allPaints() {
     const a = this.shellFaces.map(f => f.paint);
     for (const it of this.items.values()) for (const f of it.faces) a.push(f.paint);
@@ -3867,8 +4087,10 @@ class DoodleEngine {
   addPointInner(cx, cy, ev) {
     const cur = this.cur;
     const h = this.hitAt(cx, cy);
-    if (!h) { cur.part = null; cur.last = null; return; }
-    const penFactor = ev.pointerType === 'pen' ? 0.35 + (ev.pressure || 0.5) * 1.3 : 1;
+    if (!h) { cur.part = null; cur.last = null; cur.pat = null; return; }
+    if (this.tool === 'pattern') { this.patternPoint(cur, h); return; }
+    // 마커처럼 굵기가 일정하게 (S펜 필압은 살짝만)
+    const penFactor = ev.pointerType === 'pen' ? 0.8 + (ev.pressure || 0.5) * 0.4 : 1;
     const erasing = cur.s.c === 1;
     // 가까운 가구에 그려도 화면에서 선 굵기가 비슷해 보이게
     if (cur.distF === undefined) cur.distF = THREE.MathUtils.clamp(h.point.distanceTo(this.camera.position) / (8 * this.zoom), 0.25, 1.25);
@@ -3965,6 +4187,8 @@ class DoodleEngine {
   }
   setColor(code) { this.colorCode = code; }
   setStamp(id) { this.stampId = id; }
+  setPattern(id) { this.patternId = id; }
+  setGuide(kind) { this.guideKind = kind; }
 
   undo() {
     if (this.readonly) return;
@@ -4323,6 +4547,8 @@ class DoodleEngine {
           if (e.button === 0 || e.button === 2) this.lookId = e.pointerId;
         } else if (this.tool === 'stamp') {
           this.stampAt(e.clientX, e.clientY);
+        } else if (this.tool === 'guide') {
+          this.guideAt(e.clientX, e.clientY);
         } else {
           const code = this.tool === 'eraser' ? 1 : (this.colorCode === 1 ? 0 : this.colorCode);
           this.cur = { id: e.pointerId, s: { c: code, e: code === 1, parts: [] }, part: null, last: null, patch: this.stash.begin() };
@@ -4657,9 +4883,9 @@ class DoodleEngine {
       orbitPos(ang, dist, v);
       return w === 0 ? v.x > HW : w === 1 ? v.z < -HD : w === 2 ? v.x < -HW : v.z > HD;
     };
-    const rate = Math.PI / REC_DUR;
+    const rate = Math.PI / REC_SPIN;
     const ts = [];
-    for (let t = 0; t <= REC_DUR; t += 0.5) ts.push(t);
+    for (let t = 0; t <= REC_REVEAL; t += 0.5) ts.push(t);
     const weights = [0, 1, 2, 3].map(() => new Array(ts.length).fill(0));
     for (const e of entries) {
       const wt = e.n * (1 + 2 * (1 - e.p)), appear = REC_LEAD + e.p * 12;
@@ -4765,7 +4991,11 @@ class DoodleEngine {
   playStep(dt) {
     const pl = this.playing;
     pl.t += dt;
-    orbitPos(pl.a0 + (pl.t / REC_DUR) * Math.PI, pl.dist, this.camera.position);
+    // 대공개: 다 그려지면 빠르게 한 바퀴 돌면서 위로 올라가 방 전체를 보여 줘요
+    const rv = smoothstep(REC_REVEAL, REC_DUR - 0.6, pl.t);
+    const ang = pl.a0 + (Math.min(pl.t, REC_REVEAL) / REC_SPIN) * Math.PI + rv * Math.PI * 1.15;
+    orbitPos(ang, pl.dist * (1 + 0.1 * Math.sin(rv * Math.PI)), this.camera.position);
+    this.camera.position.y += Math.sin(rv * Math.PI * 0.5) * pl.dist * 0.32;
     this.camera.lookAt(ROOM_CENTER);
     this.setCutaway(true, this.camera.position);
     if (!pl.final && pl.t >= 13.2) {
@@ -4871,8 +5101,8 @@ class DoodleEngine {
     if (render) this.renderer.render(this.scene, this.camera);
     const pl = this.playing;
     if (pl) {
-      const showCeil = pl.ceil !== null && pl.t >= pl.ceil;
-      if (showCeil) this.renderCeilingInset((pl.t / REC_DUR) * Math.PI);
+      const showCeil = pl.ceil !== null && pl.t >= pl.ceil && pl.t < REC_REVEAL + 0.4;
+      if (showCeil) this.renderCeilingInset((pl.t / REC_SPIN) * Math.PI);
       document.getElementById('ceilLabel').classList.toggle('hidden', !(showCeil && !pl.rec));
       pl.rec?.r.frame(pl.t, showCeil);
       if (pl.t >= REC_DUR) this.stopPlay(true);
@@ -5166,7 +5396,9 @@ const thumbs = {};
 let thumbsStarted = false;
 let currentCat = 'furniture';
 let activeTool = null;     // null | 'pen' | 'eraser' | 'stamp'
-let activePenSz = 0.04;
+let activePenSz = 0.06;
+let activePattern = 'zigzag';
+let activeGuide = 'cloud';
 let activeColor = 0;
 let activeStamp = 'star';
 let subMode = null;        // null | 'color' | 'stamp'
@@ -5181,7 +5413,9 @@ const BASIC_STAMPS = ['star', 'heart', 'smile', 'flower', 'bolt'];
 // 주소: ?ban=1~5 (반), &teacher (선생님 시연), &show=번호 (TV 상영회), ?demo (시험 모드)
 const PARAMS = new URLSearchParams(location.search);
 const DEMO = PARAMS.has('demo');
+// 주소에 반이 없으면 이 태블릿이 마지막으로 고른 반을 기억해요 (처음 한 번만 고르기)
 let BAN = Number(PARAMS.get('ban')) || 0;
+if (!BAN) { try { BAN = Number(localStorage.getItem('gbdoodle:lastBan')) || 0; } catch {} }
 if (BAN < 1 || BAN > 5) BAN = 0;
 let TEACHER = false;
 const SHOW_NUM = Number(PARAMS.get('show')) || 0;
@@ -5311,12 +5545,14 @@ setInterval(() => { if (engine.active && engine.stage === 'draw') { tipIdx = (ti
 function syncToolButtons() {
   const tag = $('modeTag');
   tag.classList.toggle('draw', !!activeTool);
-  tag.textContent = activeTool === 'eraser' ? '지우개' : activeTool === 'stamp' ? '도장' : activeTool === 'pen' ? '그리기' : '둘러보기';
+  tag.textContent = activeTool === 'eraser' ? '지우개' : activeTool === 'stamp' ? '도장' : activeTool === 'pen' ? '그리기' : activeTool === 'pattern' ? '무늬 펜' : activeTool === 'guide' ? '칸 나누기' : '둘러보기';
   document.querySelectorAll('#tools .sz').forEach(b => {
     b.classList.toggle('on', activeTool === 'pen' && Number(b.dataset.sz) === activePenSz);
   });
   $('eraser').classList.toggle('on', activeTool === 'eraser');
   $('stampToggleBtn').classList.toggle('on', activeTool === 'stamp');
+  $('patternBtn').classList.toggle('on', activeTool === 'pattern');
+  $('guideBtn').classList.toggle('on', activeTool === 'guide');
   $('colorToggleBtn').classList.toggle('on', subMode === 'color');
   $('colorDot').style.background = COLOR_HEX[activeColor];
   renderSubPalette();
@@ -5331,7 +5567,7 @@ function renderSubPalette() {
     const lb = document.createElement('span');
     lb.className = 'pal-label'; lb.textContent = '잉크 색';
     pal.appendChild(lb);
-    for (const c of COLORS.filter(x => x.id !== 1)) {
+    for (const c of COLORS.filter(x => x.id !== 1 && x.id !== GUIDE_CODE)) {
       const b = document.createElement('button');
       b.className = 'swatch' + (activeColor === c.id ? ' on' : '');
       b.style.background = c.hex;
@@ -5396,6 +5632,71 @@ function renderSubPalette() {
       b.onclick = () => { engine.stampScale = sc; syncToolButtons(); };
       pal.appendChild(b);
     }
+  } else if (subMode === 'pattern') {
+    const lb = document.createElement('span');
+    lb.className = 'pal-label'; lb.textContent = '무늬 펜';
+    pal.appendChild(lb);
+    for (const pt of PATTERNS) {
+      const b = document.createElement('button');
+      b.className = 'stamp-btn pat-btn' + (activePattern === pt.id ? ' on' : '');
+      const cv = document.createElement('canvas');
+      cv.width = 72; cv.height = 40;
+      drawPatternIcon(cv, pt.id);
+      b.appendChild(cv);
+      const t = document.createElement('small'); t.textContent = pt.name; b.appendChild(t);
+      b.title = pt.name;
+      b.onclick = () => { activePattern = pt.id; engine.setPattern(pt.id); activeTool = 'pattern'; engine.setTool('pattern', activePenSz); syncToolButtons(); };
+      pal.appendChild(b);
+    }
+    pal.appendChild(Object.assign(document.createElement('span'), { className: 'pal-sep' }));
+    for (const [sc, nm] of [[0.65, '촘촘'], [1, '보통'], [1.5, '큼직']]) {
+      const b = document.createElement('button');
+      b.className = 'stamp-btn' + ((engine.patScale || 1) === sc ? ' on' : '');
+      b.style.fontSize = '13px';
+      b.textContent = nm;
+      b.onclick = () => { engine.patScale = sc; syncToolButtons(); };
+      pal.appendChild(b);
+    }
+  } else if (subMode === 'guide') {
+    const lb = document.createElement('span');
+    lb.className = 'pal-label'; lb.textContent = '칸 모양 고르고 → 면을 눌러요';
+    pal.appendChild(lb);
+    for (const [id, nm] of [['cloud', '☁️ 구름'], ['brick', '🧱 벽돌'], ['blob', '🧩 덩어리']]) {
+      const b = document.createElement('button');
+      b.className = 'stamp-btn' + (activeGuide === id ? ' on' : '');
+      b.style.fontSize = '14px';
+      b.textContent = nm;
+      b.onclick = () => { activeGuide = id; engine.setGuide(id); activeTool = 'guide'; engine.setTool('guide'); syncToolButtons(); };
+      pal.appendChild(b);
+    }
+  }
+}
+
+function drawPatternIcon(cv, id) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, A = 9, S = 16;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = '#111'; g.fillStyle = '#111'; g.lineWidth = 2.4; g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  const y0 = H / 2;
+  if (['zigzag', 'wave', 'maze', 'loops'].includes(id)) {
+    for (let x = 4; x <= W - 4; x += 1) {
+      const ph = (x - 4) / S;
+      let y = y0, dx = 0;
+      if (id === 'zigzag') y = y0 + A * (2 * Math.abs(2 * (ph - Math.floor(ph + 0.5))) - 1);
+      else if (id === 'wave') y = y0 + A * Math.sin(ph * Math.PI * 2);
+      else if (id === 'maze') y = y0 + A * (Math.sin(ph * Math.PI * 2) >= 0 ? 1 : -1);
+      else { const R = S * 0.45, a = ph * Math.PI * 2; dx = -R * Math.sin(a); y = y0 - (R * (1 - Math.cos(a)) - R); }
+      if (x === 4) g.moveTo(x + dx, y); else g.lineTo(x + dx, y);
+    }
+    g.stroke();
+  } else if (id === 'dots') {
+    for (let x = 10; x < W - 4; x += S) { g.beginPath(); g.arc(x, y0, 3.4, 0, 7); g.fill(); }
+  } else if (id === 'ticks') {
+    for (let x = 10; x < W - 4; x += S * 0.8) { g.moveTo(x, y0 - A); g.lineTo(x, y0 + A); }
+    g.stroke();
+  } else {
+    for (let x = 4; x + S <= W - 2; x += S) { g.moveTo(x, y0 + 4); g.arc(x + S / 2, y0 + 4, S / 2, Math.PI, 0); }
+    g.stroke();
   }
 }
 
@@ -5406,7 +5707,7 @@ document.querySelectorAll('#tools .sz').forEach(b => {
       activeTool = null; engine.setTool(null);
     } else {
       activeTool = 'pen'; activePenSz = sz; engine.setTool('pen', sz);
-      if (subMode === 'stamp') subMode = null;
+      if (subMode && subMode !== 'color') subMode = null;
     }
     syncToolButtons();
   };
@@ -5433,6 +5734,19 @@ $('stampToggleBtn').onclick = () => {
   }
   syncToolButtons();
 };
+$('patternBtn').onclick = () => {
+  if (activeTool === 'pattern') { activeTool = null; subMode = null; engine.setTool(null); }
+  else { activeTool = 'pattern'; subMode = 'pattern'; engine.setPattern(activePattern); engine.setTool('pattern', activePenSz); }
+  syncToolButtons();
+};
+$('guideBtn').onclick = () => {
+  if (activeTool === 'guide') { activeTool = null; subMode = null; engine.setTool(null); }
+  else {
+    activeTool = 'guide'; subMode = 'guide'; engine.setGuide(activeGuide); engine.setTool('guide');
+    showToast('벽·바닥·가구를 누르면\n연회색 칸이 깔려요 🧩');
+  }
+  syncToolButtons();
+};
 $('undo').onclick = () => engine.undo();
 $('redo').onclick = () => engine.redo();
 
@@ -5441,7 +5755,7 @@ function showIdea() {
   $('ideaText').textContent = IDEAS[ideaIdx];
   $('ideaCard').classList.remove('hidden');
 }
-$('ideaBtn').onclick = () => { ideaIdx = (ideaIdx + 1) % IDEAS.length; showIdea(); };
+
 $('nextIdeaBtn').onclick = () => { ideaIdx = (ideaIdx + 1) % IDEAS.length; showIdea(); };
 $('closeIdeaBtn').onclick = () => $('ideaCard').classList.add('hidden');
 
@@ -5801,7 +6115,7 @@ function showPick() {
   $('whoPick').classList.remove('hidden');
   const g = $('numGrid');
   g.innerHTML = '';
-  for (let n = 1; n <= 30; n++) {
+  for (let n = 1; n <= 25; n++) {
     const b = document.createElement('button');
     b.textContent = n;
     b.className = pickNum === n ? 'on' : '';
@@ -5857,6 +6171,7 @@ function showBanPick() {
 
 let banSubs = [];
 function startForBan() {
+  try { localStorage.setItem('gbdoodle:lastBan', String(BAN)); } catch {}
   banSubs.forEach(off => off());
   banSubs = [];
   $('lockWho').textContent = `6학년 ${BAN}반 · 강북초 두들하우스`;
@@ -6413,6 +6728,195 @@ $('showNext').onclick = () => { if (!SHOW) return; SHOW.i = (SHOW.i + 1) % SHOW.
 $('showReplay').onclick = () => { engine.stopPlay(); engine.startTimelapse(null); };
 $('showAuto').onclick = () => $('showAuto').classList.toggle('on');
 
+
+/* ============================================================================
+ * 17. 두들 예시 도감 — 미스터 두들 스타일 66개, 그리는 순서대로 재생
+ *     좌표는 -1~1, 위가 +. 선 배열 순서 = 그리는 순서
+ * ============================================================================ */
+const qC = (cx, cy, r, a0 = 0, a1 = TAU, n = 30) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+const qE = (cx, cy, rx, ry, a0 = 0, a1 = TAU, n = 30) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const qL = (...xy) => { const o = []; for (let i = 0; i < xy.length; i += 2) o.push([xy[i], xy[i + 1]]); return o; };
+const qRR = (x, y, w, h, r) => {
+  const o = [];
+  const q = (cx, cy, a0) => { for (let i = 0; i <= 6; i++) { const a = a0 + (i / 6) * (Math.PI / 2); o.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  q(x + w - r, y + h - r, 0); q(x + r, y + h - r, Math.PI / 2); q(x + r, y + r, Math.PI); q(x + w - r, y + r, Math.PI * 1.5);
+  o.push(o[0]); return o;
+};
+const qDot = (x, y, r = 0.05) => qC(x, y, r, 0, TAU, 10);
+const qEyes = (y = 0.18, dx = 0.3, r = 0.07, cx = 0) => [qDot(cx - dx, y, r), qDot(cx + dx, y, r)];
+const qSmile = (cx = 0, cy = 0, r = 0.42) => qC(cx, cy, r, Math.PI + 0.55, TAU - 0.55, 20);
+const qBlob = (cx, cy, r, n = 7, amp = 0.14, rot = 0, sy = 1) => Array.from({ length: 81 }, (_, i) => { const a = (i / 80) * TAU; const k = r * (1 - amp + amp * Math.abs(Math.sin((n / 2) * (a + rot)))); return [cx + Math.cos(a) * k, cy + Math.sin(a) * k * sy]; });
+const qStar = (cx, cy, r, ri = 0.45, n = 5, rot = Math.PI / 2) => Array.from({ length: n * 2 + 1 }, (_, i) => { const a = rot + (i * Math.PI) / n; const k = i % 2 ? r * ri : r; return [cx + Math.cos(a) * k, cy + Math.sin(a) * k]; });
+const qHeart = (cx, cy, s) => Array.from({ length: 41 }, (_, i) => { const t = (i / 40) * TAU; return [cx + s * 0.06 * 16 * Math.pow(Math.sin(t), 3), cy + s * 0.06 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; });
+const qZig = (x0, y0, x1, y1, n, a) => { const o = [], dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; for (let i = 0; i <= n; i++) { const t = i / n, s = i === 0 || i === n ? 0 : (i % 2 ? a : -a); o.push([x0 + dx * t + nx * s, y0 + dy * t + ny * s]); } return o; };
+const qWave = (x0, x1, y, a, waves) => Array.from({ length: 41 }, (_, i) => [x0 + ((x1 - x0) * i) / 40, y + a * Math.sin((i / 40) * waves * TAU)]);
+const qSpiral = (cx, cy, r, turns = 2.5) => Array.from({ length: 61 }, (_, i) => { const t = i / 60, a = t * turns * TAU; return [cx + Math.cos(a) * r * t, cy + Math.sin(a) * r * t]; });
+
+const DOODLE_CATS = ['얼굴', '괴물', '동물', '음식', '물건', '자연·우주', '무늬'];
+const DOODLES = [
+  // ----- 얼굴 -----
+  { cat: '얼굴', name: '방긋 얼굴', p: () => [qC(0, 0, 0.82), ...qEyes(), qSmile(0, 0.02)] },
+  { cat: '얼굴', name: '윙크', p: () => [qC(0, 0, 0.82), qDot(-0.3, 0.2, 0.08), qL(0.18, 0.2, 0.44, 0.2), qSmile(0, 0.02)] },
+  { cat: '얼굴', name: '깜짝!', p: () => [qC(0, 0, 0.82), qC(-0.3, 0.22, 0.13), qC(0.3, 0.22, 0.13), qDot(-0.3, 0.22, 0.04), qDot(0.3, 0.22, 0.04), qC(0, -0.35, 0.16)] },
+  { cat: '얼굴', name: '메롱', p: () => [qC(0, 0, 0.82), ...qEyes(), qL(-0.38, -0.22, 0.38, -0.22), [[-0.05, -0.22], ...qC(0.08, -0.4, 0.13, Math.PI, TAU, 12), [0.21, -0.22]]] },
+  { cat: '얼굴', name: '하트 눈', p: () => [qC(0, 0, 0.82), qHeart(-0.3, 0.22, 0.15), qHeart(0.3, 0.22, 0.15), qSmile(0, -0.02, 0.36)] },
+  { cat: '얼굴', name: '쿨쿨', p: () => [qC(0, 0, 0.82), qC(-0.3, 0.25, 0.13, Math.PI + 0.3, TAU - 0.3, 10), qC(0.3, 0.25, 0.13, Math.PI + 0.3, TAU - 0.3, 10), qC(0, -0.38, 0.1), qL(0.55, 0.85, 0.8, 0.85, 0.55, 0.6, 0.8, 0.6)] },
+  { cat: '얼굴', name: '로봇', p: () => [qRR(-0.72, -0.62, 1.44, 1.24, 0.14), qRR(-0.48, 0.08, 0.3, 0.26, 0.05), qRR(0.18, 0.08, 0.3, 0.26, 0.05), qRR(-0.4, -0.42, 0.8, 0.22, 0.04), qL(-0.2, -0.42, -0.2, -0.2), qL(0, -0.42, 0, -0.2), qL(0.2, -0.42, 0.2, -0.2), qL(0, 0.62, 0, 0.82), qC(0, 0.9, 0.08)] },
+  { cat: '얼굴', name: '구름 얼굴', p: () => [qBlob(0, 0, 0.85, 7, 0.16, 0.2, 0.82), ...qEyes(0.1), qSmile(0, -0.05, 0.3)] },
+  { cat: '얼굴', name: '선글라스', p: () => [qC(0, 0, 0.82), qRR(-0.6, 0.05, 0.48, 0.3, 0.1), qRR(0.12, 0.05, 0.48, 0.3, 0.1), qL(-0.12, 0.22, 0.12, 0.22), qSmile(0, -0.05, 0.35)] },
+  { cat: '얼굴', name: '헤헤 얼굴', p: () => [qC(0, 0, 0.82), qC(-0.3, 0.15, 0.12, 0.3, Math.PI - 0.3, 10), qC(0.3, 0.15, 0.12, 0.3, Math.PI - 0.3, 10), qC(0, -0.1, 0.38, Math.PI, TAU, 16).concat([[-0.38, -0.1]])] },
+  // ----- 괴물 -----
+  { cat: '괴물', name: '외눈 괴물', p: () => [qBlob(0, 0, 0.85, 9, 0.12), qC(0, 0.2, 0.28), qDot(0.06, 0.18, 0.1), qZig(-0.45, -0.35, 0.45, -0.35, 8, 0.1)] },
+  { cat: '괴물', name: '뿔 괴물', p: () => [qC(0, -0.08, 0.72), qL(-0.5, 0.42, -0.72, 0.92, -0.25, 0.6), qL(0.5, 0.42, 0.72, 0.92, 0.25, 0.6), ...qEyes(0.05), qSmile(0, -0.15, 0.36), qL(-0.15, -0.49, -0.1, -0.36, -0.05, -0.5), qL(0.05, -0.5, 0.1, -0.36, 0.15, -0.49)] },
+  { cat: '괴물', name: '유령', p: () => [[...qC(0, 0.15, 0.62, 0, Math.PI, 20), [-0.62, -0.7], ...qWave(-0.62, 0.62, -0.7, 0.1, 3).slice(1), [0.62, 0.15]], qE(-0.22, 0.2, 0.08, 0.12), qE(0.22, 0.2, 0.08, 0.12), qC(0, -0.15, 0.12)] },
+  { cat: '괴물', name: '문어 괴물', p: () => [qC(0, 0.3, 0.55, -0.5, Math.PI + 0.5, 24), ...qEyes(0.35, 0.22), ...[-0.45, -0.15, 0.15, 0.45].map(x => qWave(0, 1, 0, 0, 1).map(([t]) => [x + 0.12 * Math.sin(t * TAU * 1.2), 0.0 - t * 0.85]))] },
+  { cat: '괴물', name: '다리 괴물', p: () => [qE(0, 0.15, 0.75, 0.5), ...qEyes(0.25, 0.28), qSmile(0, 0.15, 0.25), qL(-0.5, -0.2, -0.65, -0.8), qL(-0.2, -0.32, -0.25, -0.85), qL(0.2, -0.32, 0.25, -0.85), qL(0.5, -0.2, 0.65, -0.8)] },
+  { cat: '괴물', name: '이빨 괴물', p: () => [qRR(-0.72, -0.72, 1.44, 1.44, 0.3), ...qEyes(0.35, 0.3, 0.09), qRR(-0.5, -0.45, 1.0, 0.45, 0.1), qZig(-0.5, -0.1, 0.5, -0.1, 8, 0.1), qZig(-0.5, -0.32, 0.5, -0.32, 8, 0.08)] },
+  { cat: '괴물', name: '슬라임', p: () => [[...qC(0, -0.1, 0.75, 0, Math.PI, 24), [-0.75, -0.55], [-0.4, -0.55], [-0.35, -0.8], [-0.25, -0.55], [0.2, -0.55], [0.28, -0.85], [0.36, -0.55], [0.75, -0.55], [0.75, -0.1]], ...qEyes(0.15, 0.28), qSmile(0, 0.05, 0.28)] },
+  { cat: '괴물', name: '세눈 괴물', p: () => [qBlob(0, 0, 0.82, 5, 0.1, 0.3), qDot(-0.32, 0.25, 0.09), qDot(0, 0.38, 0.09), qDot(0.32, 0.25, 0.09), qC(0, -0.15, 0.3, Math.PI + 0.3, TAU - 0.3, 14)] },
+  { cat: '괴물', name: '가시 괴물', p: () => [qStar(0, 0, 0.88, 0.8, 14, 0), ...qEyes(0.15, 0.25), qSmile(0, 0.02, 0.3)] },
+  { cat: '괴물', name: '촉수 괴물', p: () => [qC(0, -0.1, 0.6), qL(-0.25, 0.45, -0.35, 0.8), qC(-0.35, 0.88, 0.1), qL(0.25, 0.45, 0.35, 0.8), qC(0.35, 0.88, 0.1), ...qEyes(0, 0.22), qSmile(0, -0.1, 0.3)] },
+  // ----- 동물 -----
+  { cat: '동물', name: '고양이', p: () => [qC(0, -0.1, 0.7), qL(-0.62, 0.22, -0.55, 0.85, -0.2, 0.55), qL(0.62, 0.22, 0.55, 0.85, 0.2, 0.55), ...qEyes(0, 0.28), qL(-0.08, -0.15, 0.08, -0.15, 0, -0.25, -0.08, -0.15), qL(-0.25, -0.2, -0.75, -0.1), qL(-0.25, -0.3, -0.75, -0.35), qL(0.25, -0.2, 0.75, -0.1), qL(0.25, -0.3, 0.75, -0.35)] },
+  { cat: '동물', name: '강아지', p: () => [qC(0, 0, 0.62), qE(-0.7, 0.05, 0.2, 0.45), qE(0.7, 0.05, 0.2, 0.45), ...qEyes(0.12, 0.25), qE(0, -0.15, 0.12, 0.08), qC(0, -0.3, 0.15, Math.PI + 0.4, TAU - 0.4, 10)] },
+  { cat: '동물', name: '곰', p: () => [qC(-0.55, 0.55, 0.22), qC(0.55, 0.55, 0.22), qC(0, -0.05, 0.72), ...qEyes(0.15, 0.28), qE(0, -0.28, 0.3, 0.22), qE(0, -0.2, 0.1, 0.07)] },
+  { cat: '동물', name: '토끼', p: () => [qE(-0.25, 0.6, 0.14, 0.38), qE(0.25, 0.6, 0.14, 0.38), qC(0, -0.25, 0.58), ...qEyes(-0.15, 0.22), qL(-0.06, -0.32, 0.06, -0.32, 0, -0.4, -0.06, -0.32), qL(0, -0.4, 0, -0.5)] },
+  { cat: '동물', name: '물고기', p: () => [[...qE(-0.1, 0, 0.65, 0.42, 0, TAU, 30)], qL(0.5, 0.05, 0.92, 0.4, 0.92, -0.4, 0.5, -0.05), qDot(-0.45, 0.1, 0.07), qC(-0.2, 0, 0.3, -0.9, 0.9, 10), ...[-0.05, 0.2].map(x => qC(x, 0, 0.12, -1.2, 1.2, 8))] },
+  { cat: '동물', name: '새', p: () => [qC(0, 0, 0.6), qL(-0.58, 0.15, -0.9, 0.05, -0.58, -0.08), qDot(-0.28, 0.2, 0.07), qC(0.12, -0.05, 0.32, Math.PI, TAU, 14), qL(-0.15, -0.6, -0.15, -0.85), qL(0.15, -0.6, 0.15, -0.85)] },
+  { cat: '동물', name: '달팽이', p: () => [qSpiral(0.15, 0.15, 0.55, 2.4), qL(-0.85, -0.42, 0.75, -0.42), qL(-0.85, -0.42, -0.85, -0.15, -0.55, -0.15), qL(-0.8, -0.15, -0.9, 0.3), qL(-0.65, -0.15, -0.6, 0.3), qDot(-0.9, 0.35, 0.05), qDot(-0.6, 0.35, 0.05)] },
+  { cat: '동물', name: '거북이', p: () => [qC(0, -0.1, 0.65, 0, Math.PI, 20).concat([[0.65, -0.1]]), qL(-0.35, -0.1, -0.2, 0.25, 0.2, 0.25, 0.35, -0.1), qL(-0.2, 0.25, -0.1, 0.5), qL(0.2, 0.25, 0.1, 0.5), qC(0.85, 0, 0.2), qDot(0.9, 0.05, 0.04), qL(-0.45, -0.1, -0.45, -0.35), qL(0.45, -0.1, 0.45, -0.35)] },
+  { cat: '동물', name: '펭귄', p: () => [qE(0, -0.05, 0.55, 0.82), qE(0, -0.2, 0.35, 0.55), ...qEyes(0.4, 0.15, 0.06), qL(-0.08, 0.25, 0.08, 0.25, 0, 0.15, -0.08, 0.25), qE(-0.22, -0.88, 0.15, 0.06), qE(0.22, -0.88, 0.15, 0.06)] },
+  { cat: '동물', name: '애벌레', p: () => [qC(-0.65, -0.2, 0.22), qC(-0.25, -0.15, 0.24), qC(0.15, -0.05, 0.26), qC(0.55, 0.12, 0.3), qDot(0.48, 0.2, 0.05), qDot(0.68, 0.2, 0.05), qL(0.45, 0.4, 0.38, 0.65), qL(0.65, 0.4, 0.72, 0.65)] },
+  // ----- 음식 -----
+  { cat: '음식', name: '도넛', p: () => [qC(0, 0, 0.82), qC(0, 0, 0.28), qBlob(0, 0, 0.66, 9, 0.1), ...[[-0.45, 0.25], [0.1, 0.5], [0.45, 0.2], [-0.3, -0.45], [0.35, -0.4]].map(([x, y]) => qL(x - 0.06, y - 0.03, x + 0.06, y + 0.03))] },
+  { cat: '음식', name: '아이스크림', p: () => [qL(-0.4, 0.05, 0, -0.9, 0.4, 0.05), qL(-0.25, -0.2, 0.15, -0.2), qL(-0.12, -0.5, 0.05, -0.5), qBlob(0, 0.35, 0.48, 6, 0.18, 0, 0.75), qC(0, 0.78, 0.1), qL(0, 0.88, 0.1, 0.98)] },
+  { cat: '음식', name: '햄버거', p: () => [qC(0, 0.15, 0.7, 0, Math.PI, 20).concat([[0.7, 0.15], [-0.7, 0.15]]), qZig(-0.75, 0.05, 0.75, 0.05, 10, 0.07), qRR(-0.72, -0.32, 1.44, 0.28, 0.12), qRR(-0.7, -0.68, 1.4, 0.26, 0.12), qDot(-0.3, 0.45, 0.03), qDot(0.1, 0.55, 0.03), qDot(0.35, 0.4, 0.03)] },
+  { cat: '음식', name: '피자', p: () => [qL(-0.65, 0.55, 0.65, 0.55, 0, -0.85, -0.65, 0.55), qC(0, 0.55, 0.65, 0, Math.PI, 16), qC(-0.2, 0.25, 0.12), qC(0.22, 0.2, 0.12), qC(0, -0.25, 0.1)] },
+  { cat: '음식', name: '케이크', p: () => [qRR(-0.7, -0.75, 1.4, 0.55, 0.08), qRR(-0.5, -0.2, 1.0, 0.45, 0.08), qWave(-0.7, 0.7, -0.45, 0.06, 4), qRR(-0.05, 0.25, 0.1, 0.35, 0.03), qBlob(0, 0.75, 0.12, 3, 0.3, 0, 1.4)] },
+  { cat: '음식', name: '사과', p: () => [qC(0, -0.1, 0.72, Math.PI / 2, Math.PI / 2 + TAU, 40).map(([x, y]) => [x, y > 0 ? y - 0.2 * Math.exp(-(x * x) / 0.05) : y]), qL(0, 0.42, 0.08, 0.8), qE(0.3, 0.72, 0.2, 0.09)] },
+  { cat: '음식', name: '음료수', p: () => [qL(-0.45, 0.45, -0.32, -0.85, 0.32, -0.85, 0.45, 0.45, -0.45, 0.45), qL(0.1, 0.45, 0.3, 0.95, 0.5, 0.95), qC(-0.1, -0.2, 0.08), qC(0.12, -0.45, 0.06), qC(0.05, 0.05, 0.07)] },
+  { cat: '음식', name: '수박', p: () => [qC(0, 0.3, 0.85, Math.PI, TAU, 24).concat([[-0.85, 0.3]]), qC(0, 0.3, 0.68, Math.PI, TAU, 20), ...[[-0.35, 0.05], [0, -0.15], [0.35, 0.05], [-0.15, -0.05], [0.18, -0.05]].map(([x, y]) => qE(x, y, 0.03, 0.06, 0, TAU, 8))] },
+  { cat: '음식', name: '사탕', p: () => [qC(0, 0, 0.42), qSpiral(0, 0, 0.36, 2), qL(-0.42, 0, -0.85, 0.3, -0.85, -0.3, -0.42, 0), qL(0.42, 0, 0.85, 0.3, 0.85, -0.3, 0.42, 0)] },
+  { cat: '음식', name: '감자튀김', p: () => [qL(-0.4, 0.95, -0.4, 0.2), qL(-0.2, 0.95, -0.2, 0.2), qL(0, 0.98, 0, 0.2), qL(0.2, 0.95, 0.2, 0.2), qL(0.4, 0.95, 0.4, 0.2), qL(-0.6, 0.3, -0.45, -0.9, 0.45, -0.9, 0.6, 0.3, -0.6, 0.3), ...qEyes(-0.2, 0.2, 0.05), qSmile(0, -0.25, 0.18)] },
+  // ----- 물건 -----
+  { cat: '물건', name: '집', p: () => [qL(-0.6, -0.8, -0.6, 0.15, 0.6, 0.15, 0.6, -0.8, -0.6, -0.8), qL(-0.8, 0.1, 0, 0.85, 0.8, 0.1), qRR(-0.15, -0.8, 0.3, 0.5, 0.05), qRR(-0.48, -0.25, 0.26, 0.26, 0.03), qRR(0.22, -0.25, 0.26, 0.26, 0.03)] },
+  { cat: '물건', name: '로켓', p: () => [qL(0, 0.95, -0.22, 0.62, -0.3, 0.3, -0.3, -0.5, 0.3, -0.5, 0.3, 0.3, 0.22, 0.62, 0, 0.95), qC(0, 0.22, 0.14), qL(-0.3, -0.15, -0.58, -0.62, -0.3, -0.5), qL(0.3, -0.15, 0.58, -0.62, 0.3, -0.5), qL(-0.18, -0.5, -0.1, -0.82, 0, -0.62, 0.1, -0.88, 0.18, -0.5)] },
+  { cat: '물건', name: '자동차', p: () => [qL(-0.85, -0.3, -0.85, 0.05, -0.45, 0.1, -0.25, 0.45, 0.35, 0.45, 0.55, 0.1, 0.85, 0.05, 0.85, -0.3, -0.85, -0.3), qL(-0.18, 0.1, -0.12, 0.35, 0.05, 0.35, 0.05, 0.1, -0.18, 0.1), qL(0.15, 0.1, 0.15, 0.35, 0.3, 0.35, 0.42, 0.1, 0.15, 0.1), qC(-0.45, -0.32, 0.2), qC(0.45, -0.32, 0.2)] },
+  { cat: '물건', name: '연필', p: () => [qL(-0.75, 0.2, 0.45, 0.2, 0.45, -0.2, -0.75, -0.2, -0.75, 0.2), qL(0.45, 0.2, 0.9, 0, 0.45, -0.2), qL(0.75, 0.07, 0.75, -0.07), qRR(-0.95, -0.2, 0.2, 0.4, 0.06), qL(-0.75, 0, 0.45, 0)] },
+  { cat: '물건', name: '전구', p: () => [qC(0, 0.2, 0.5, -0.9, Math.PI + 0.9, 24), qL(-0.3, -0.2, 0.3, -0.2), qL(-0.25, -0.35, 0.25, -0.35), qL(-0.2, -0.5, 0.2, -0.5), qL(0, -0.5, 0, -0.62), qL(-0.12, 0.05, 0, 0.3, 0.12, 0.05), qL(-0.8, 0.5, -0.65, 0.42), qL(0.8, 0.5, 0.65, 0.42), qL(0, 0.95, 0, 0.8)] },
+  { cat: '물건', name: '게임기', p: () => [qRR(-0.88, -0.5, 1.76, 1.0, 0.3), qRR(-0.3, -0.25, 0.6, 0.5, 0.06), qL(-0.65, 0.12, -0.65, -0.12), qL(-0.77, 0, -0.53, 0), qC(0.58, 0.1, 0.08), qC(0.7, -0.08, 0.08), ...qEyes(0.05, 0.12, 0.04), qSmile(0, 0, 0.12)] },
+  { cat: '물건', name: '헤드폰', p: () => [qC(0, 0, 0.7, 0.15, Math.PI - 0.15, 20), qRR(-0.85, -0.45, 0.3, 0.6, 0.12), qRR(0.55, -0.45, 0.3, 0.6, 0.12), qL(-0.2, -0.65, -0.1, -0.5, 0, -0.65, 0.1, -0.5, 0.2, -0.65)] },
+  { cat: '물건', name: '선물상자', p: () => [qRR(-0.65, -0.8, 1.3, 0.95, 0.05), qRR(-0.75, 0.15, 1.5, 0.28, 0.05), qL(0, 0.43, 0, -0.8), qE(-0.25, 0.6, 0.25, 0.16), qE(0.25, 0.6, 0.25, 0.16)] },
+  { cat: '물건', name: '우산', p: () => [[...qC(0, 0, 0.85, 0, Math.PI, 24), ...[0, 1, 2, 3].flatMap(k => qC(-0.6375 + k * 0.425, 0, 0.2125, Math.PI, TAU, 8))], qL(0, 0.85, 0, -0.7), qC(-0.12, -0.7, 0.12, TAU, Math.PI, 8)] },
+  { cat: '물건', name: '책', p: () => [qL(0, -0.6, -0.85, -0.45, -0.85, 0.65, 0, 0.5, 0.85, 0.65, 0.85, -0.45, 0, -0.6, 0, 0.5), qL(-0.65, 0.3, -0.2, 0.22), qL(-0.65, 0.05, -0.2, -0.03), qL(0.2, 0.22, 0.65, 0.3), qL(0.2, -0.03, 0.65, 0.05)] },
+  // ----- 자연·우주 -----
+  { cat: '자연·우주', name: '해', p: () => [qC(0, 0, 0.45), ...Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * TAU; return qL(Math.cos(a) * 0.58, Math.sin(a) * 0.58, Math.cos(a) * 0.88, Math.sin(a) * 0.88); }), ...qEyes(0.1, 0.16, 0.05), qSmile(0, 0.02, 0.2)] },
+  { cat: '자연·우주', name: '달', p: () => [[...qC(0, 0, 0.8, 0.9, TAU - 0.9, 32), ...qC(0.45, 0, 0.629, 4.787, 1.496, 22)], qDot(-0.45, 0.22, 0.06), qSmile(-0.42, 0.06, 0.18)] },
+  { cat: '자연·우주', name: '별', p: () => [qStar(0, -0.05, 0.9, 0.48), ...qEyes(0.02, 0.15, 0.05), qSmile(0, -0.08, 0.15)] },
+  { cat: '자연·우주', name: '비구름', p: () => [qBlob(0, 0.3, 0.8, 6, 0.2, 0.4, 0.6), ...[-0.45, -0.1, 0.25, 0.55].map((x, i) => qE(x, -0.55 - (i % 2) * 0.15, 0.06, 0.11, 0, TAU, 10))] },
+  { cat: '자연·우주', name: '꽃', p: () => [qC(0, 0.25, 0.2), ...Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * TAU; return qE(Math.cos(a) * 0.42, 0.25 + Math.sin(a) * 0.42, 0.2, 0.2, 0, TAU, 16); }), qL(0, -0.15, 0, -0.95), qE(0.22, -0.55, 0.2, 0.08)] },
+  { cat: '자연·우주', name: '나무', p: () => [qBlob(0, 0.35, 0.65, 7, 0.18, 0), qL(-0.15, -0.25, -0.15, -0.95, 0.15, -0.95, 0.15, -0.25), qL(0, -0.5, 0.25, -0.3)] },
+  { cat: '자연·우주', name: '행성', p: () => [qC(0, 0, 0.5), qE(0, 0, 0.92, 0.25, -0.25, Math.PI + 0.25, 24), qE(0, 0, 0.92, 0.25, Math.PI + 0.55, TAU - 0.55, 14), qL(-0.2, 0.2, 0.1, 0.25)] },
+  { cat: '자연·우주', name: '번개', p: () => [qL(0.15, 0.95, -0.45, -0.05, 0, -0.05, -0.2, -0.95, 0.5, 0.15, 0.05, 0.15, 0.35, 0.95, 0.15, 0.95)] },
+  // ----- 무늬 (칸 안을 채울 때) -----
+  { cat: '무늬', name: '동글동글', p: () => [[-0.6, 0.6], [0, 0.6], [0.6, 0.6], [-0.3, 0], [0.3, 0], [-0.6, -0.6], [0, -0.6], [0.6, -0.6]].map(([x, y]) => qC(x, y, 0.2)) },
+  { cat: '무늬', name: '지그재그', p: () => [-0.55, 0, 0.55].map(y => qZig(-0.9, y, 0.9, y, 8, 0.18)) },
+  { cat: '무늬', name: '물결', p: () => [-0.55, 0, 0.55].map(y => qWave(-0.9, 0.9, y, 0.15, 2.5)) },
+  { cat: '무늬', name: '비늘', p: () => [0.5, 0, -0.5].flatMap((y, r) => [0, 1, 2, 3].map(k => qC(-0.75 + k * 0.5 + (r % 2) * 0.25, y, 0.25, Math.PI, TAU, 10))) },
+  { cat: '무늬', name: '미로', p: () => [qL(-0.85, -0.85, -0.85, 0.85, 0.85, 0.85, 0.85, -0.6, -0.55, -0.6, -0.55, 0.55, 0.55, 0.55, 0.55, -0.3, -0.25, -0.3, -0.25, 0.25, 0.25, 0.25)] },
+  { cat: '무늬', name: '소용돌이', p: () => [qSpiral(0, 0, 0.9, 3.2)] },
+  { cat: '무늬', name: '하트 무늬', p: () => [-0.5, 0.05, 0.6].flatMap((y, r) => [-0.6, 0, 0.6].map(x => qHeart(x + (r % 2) * 0.3 - 0.15, y, 0.19))) },
+  { cat: '무늬', name: '별 가루', p: () => [qStar(-0.45, 0.4, 0.28), qStar(0.45, -0.35, 0.28), qStar(0.4, 0.55, 0.16), qStar(-0.5, -0.5, 0.18), qDot(0, 0, 0.06), qDot(0.05, 0.75, 0.05), qDot(-0.8, 0, 0.05), qDot(0.8, 0.1, 0.05)] },
+  { cat: '무늬', name: '줄무늬 칸', p: () => [qRR(-0.85, -0.85, 1.7, 1.7, 0.2), ...[-0.5, -0.15, 0.2, 0.55].map(x => qL(x, -0.85, x + 0.3, 0.85))] }
+];
+const doodleCache = new Map();
+const doodlePaths = d => { if (!doodleCache.has(d)) doodleCache.set(d, d.p()); return doodleCache.get(d); };
+
+function drawDoodle(cv, d, upto = Infinity, lw = 0.06) {
+  const g = cv.getContext('2d'), W = cv.width, s = W / 2 * 0.9;
+  g.clearRect(0, 0, W, cv.height);
+  g.strokeStyle = '#111'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = Math.max(1.6, lw * s);
+  let left = upto;
+  for (const pl of doodlePaths(d)) {
+    if (left <= 0) break;
+    g.beginPath();
+    const n = Math.min(pl.length, Math.ceil(left));
+    for (let i = 0; i < n; i++) {
+      const x = W / 2 + pl[i][0] * s, y = cv.height / 2 - pl[i][1] * s;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    if (n === 1) g.lineTo(W / 2 + pl[0][0] * s + 0.5, cv.height / 2 - pl[0][1] * s);
+    g.stroke();
+    left -= pl.length;
+  }
+}
+const doodleLen = d => doodlePaths(d).reduce((a, pl) => a + pl.length, 0);
+
+/* 도감 화면 */
+let bookCat = '얼굴', bookSel = null, bookAnim = 0;
+function openBook() {
+  $('book').classList.add('open');
+  renderBook();
+}
+function renderBook() {
+  const tabs = $('bookTabs');
+  tabs.innerHTML = '';
+  for (const c of DOODLE_CATS) {
+    const b = document.createElement('button');
+    b.textContent = c;
+    b.className = c === bookCat ? 'on' : '';
+    b.onclick = () => { bookCat = c; renderBook(); };
+    tabs.appendChild(b);
+  }
+  const grid = $('bookGrid');
+  grid.innerHTML = '';
+  for (const d of DOODLES.filter(x => x.cat === bookCat)) {
+    const b = document.createElement('button');
+    b.className = 'book-card' + (bookSel === d ? ' on' : '');
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 120;
+    drawDoodle(cv, d, Infinity, 0.07);
+    b.appendChild(cv);
+    const t = document.createElement('small'); t.textContent = d.name; b.appendChild(t);
+    b.onclick = () => { bookSel = d; renderBook(); playDoodle($('bookBig'), d); };
+    grid.appendChild(b);
+  }
+  if (!bookSel || bookSel.cat !== bookCat) { bookSel = DOODLES.find(x => x.cat === bookCat); playDoodle($('bookBig'), bookSel); grid.firstChild?.classList.add('on'); }
+  $('bookName').textContent = bookSel.name;
+}
+// 한 획씩 그려지는 순서 보여 주기
+function playDoodle(cv, d) {
+  cancelAnimationFrame(cv._anim);
+  const total = doodleLen(d), dur = Math.min(4200, 900 + total * 9), t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur);
+    drawDoodle(cv, d, k * total, 0.06);
+    if (k < 1) cv._anim = requestAnimationFrame(step);
+  };
+  cv._anim = requestAnimationFrame(step);
+  if (cv.id === 'bookBig') $('bookName').textContent = d.name;
+}
+$('bookBtn').onclick = () => openBook();
+$('bookClose').onclick = () => $('book').classList.remove('open');
+$('bookReplay').onclick = () => bookSel && playDoodle($('bookBig'), bookSel);
+$('bookRandom').onclick = () => {
+  const d = DOODLES[Math.floor(Math.random() * DOODLES.length)];
+  bookCat = d.cat; bookSel = d; renderBook(); playDoodle($('bookBig'), d);
+};
+$('bookPin').onclick = () => {
+  if (!bookSel) return;
+  $('book').classList.remove('open');
+  $('refCard').classList.remove('hidden');
+  $('refName').textContent = bookSel.name;
+  $('refCv')._d = bookSel;
+  playDoodle($('refCv'), bookSel);
+  // 바로 그릴 수 있게 두들 마커로
+  if (engine.stage === 'draw' && activeTool !== 'pen') { activeTool = 'pen'; engine.setTool('pen', activePenSz); subMode = null; syncToolButtons(); }
+};
+$('refCv').onclick = () => $('refCv')._d && playDoodle($('refCv'), $('refCv')._d);
+$('refClose').onclick = () => $('refCard').classList.add('hidden');
+
+if (DEMO) window.__engine = engine;   // 시험 모드에서만 점검용
 /* ----- 시작 ----- */
 function teacherAuth() {
   try {
